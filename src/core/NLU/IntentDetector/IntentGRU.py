@@ -1,0 +1,27 @@
+import torch
+from torch import nn
+
+class IntentGRU(nn.Module):
+    def __init__(self, vocab_size, embedding_dim, hidden_size, num_intents):
+        super().__init__()
+        self.embedding = nn.Embedding(vocab_size, embedding_dim)
+        self.gru = nn.GRU(embedding_dim, hidden_size, batch_first=True)
+        self.output = nn.Linear(hidden_size, num_intents)
+
+        self.criterion = nn.CrossEntropyLoss()
+        self.optimizer = torch.optim.Adam(self.parameters(), lr=0.001)
+
+    def forward(self, x):
+        embbedded = self.embedding(x)
+        output, hidden = self.gru(embbedded)
+        logits = self.output(hidden[-1])
+
+        return logits
+
+    def train_step(self, x, y):
+        self.optimizer.zero_grad()
+        y_pred = self.forward(x)
+        loss = self.criterion(y_pred, y)
+        loss.backward()
+        self.optimizer.step()
+        return loss

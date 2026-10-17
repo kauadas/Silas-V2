@@ -1,0 +1,6 @@
+intents:
+  - name: greeting
+    phrases:
+      - "oi"
+      - "olá"
+      - " e ai"
