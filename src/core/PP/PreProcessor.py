@@ -4,6 +4,7 @@ from ..Types import ProcessedText
 class PreProcessor:
     """Pré-processador de texto.
     model_name: Nome do modelo do spacy,
+    vocab: Vocabulário,
     retorna um dicionário com as informações processadas.
     """
     def __init__(self, model_name, vocab=None):

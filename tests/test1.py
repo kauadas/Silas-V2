@@ -24,6 +24,18 @@ def preprocessor():
 
     print(processed.lemmas)
 
+def vocab():
+    model = ModelData("intents.yml")
+    preprocessor = PreProcessor("pt_core_news_sm")
+    vocab = Vocab(model.intents, preprocessor)
+    preprocessor.vocab = vocab
+
+    print(vocab.words)
+    print(vocab.intents_name)
+
+    print(vocab.get_index("oi"))
+    print(preprocessor.process("Olá boa noita").ids)
+
 def train():
     model_path = "intents.yml"
     model = ModelData(model_path)
@@ -44,8 +56,14 @@ if __name__ == "__main__":
     tests = {
         "yaml": yaml,
         "preprocessor": preprocessor,
-        "train": train
+        "train": train,
+        "vocab": vocab
     }
+
+    test_ = input("Test: ")
+    if test_ in tests:
+        tests[test_]()
+        exit()
 
     for test in tests:
         print(f"{test}:")

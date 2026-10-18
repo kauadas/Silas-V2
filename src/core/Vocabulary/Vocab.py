@@ -10,15 +10,15 @@ class Vocab:
         self.words = []
         for intent in intents:
             for phrase in intent["phrases"]:
-                for word in phrase.split(" "):
+                for word in self.PP.get_lemmas(phrase):
                     if word not in self.words:
-                        self.words.append(PP.get_lemmas(word)[0])
+                        self.words.append(word)
 
     def get_index(self, word):
         word = self.PP.get_lemmas(word)[0]
         if word not in self.words:
             candidates = [(w, similarity(word, w)) for w in self.words]
-            candidate = min(candidates, key=lambda x: x[1])
+            candidate = max(candidates, key=lambda x: x[1])
             if candidate[1] > 0.6:
                 return self.words.index(candidate[0])
             
