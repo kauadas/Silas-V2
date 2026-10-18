@@ -60,5 +60,5 @@ class Trainer:
             total += 1
         return correct / total
 
-    def save(self):
-        torch.save(self.intent_detector.state_dict(), "intent_detector.pt")
+    def save(self, model_path: str):
+        torch.save(self.intent_detector.state_dict(), model_path)
