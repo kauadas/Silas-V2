@@ -17,3 +17,11 @@ def distance(s1, s2):
         previous_row = current_row
 
     return previous_row[-1]
+
+def similarity(s1, s2):
+    max_len = max(len(s1), len(s2))
+
+    return (max_len - distance(s1, s2)) / max_len
+
+if __name__ == "__main__":
+    print(distance("kitten", "sitting"))
