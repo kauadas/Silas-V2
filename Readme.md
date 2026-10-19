@@ -1,3 +1,5 @@
+![icone](/home/kstocker/Documentos/programação/Silas V2/Icon.png)
+
 # Silas ChatBot 
 
 O Silas deve ser um sistema conversacional autônomo que consegue
