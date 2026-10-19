@@ -1,4 +1,4 @@
-![icone](/home/kstocker/Documentos/programação/Silas V2/Icon.png)
+![icone](Icon.png)
 
 # Silas ChatBot 
 
