@@ -1,0 +1,4 @@
+Configs:
+  model_spacy: "pt_core_news_sm"
+
+IntentsPath: "/home/kstocker/Documentos/programação/Silas V2/intents.yml"

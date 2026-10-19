@@ -2,7 +2,7 @@ from pathlib import Path
 from sys import path
 path.append(str(Path(__file__).parent.parent))
 
-from src.core.Yaml.YamlReader import ModelData
+from src.core.Yaml.YamlReader import Configs, Intents
 from src.core.PP.PreProcessor import PreProcessor
 from src.core.Vocabulary.Vocab import Vocab
 from src.core.NLU.IntentDetector.IntentGRU import IntentGRU
@@ -11,9 +11,9 @@ from src.core.NLU.IntentDetector.Trainer import Trainer
 
 
 def yaml():
-    model = ModelData("intents.yml")
+    model = Configs("configs.yml")
 
-    print(model.configs)
+    print(model.general_configs)
     print(model.intents)
     print(model.entities)
     print(model.responses)
@@ -25,9 +25,12 @@ def preprocessor():
     print(processed.lemmas)
 
 def vocab():
-    model = ModelData("intents.yml")
+    intents = Configs("Configs.yml").intents
+    if not intents:
+        return None
+    
     preprocessor = PreProcessor("pt_core_news_sm")
-    vocab = Vocab(model.intents, preprocessor)
+    vocab = Vocab(intents.intents, preprocessor)
     preprocessor.vocab = vocab
 
     print(vocab.words)
@@ -36,16 +39,16 @@ def vocab():
     print(vocab.get_index("oi"))
     print(preprocessor.process("Olá boa noita").ids)
 
-def train():
+def trainIntent():
     model_path = "intents.yml"
-    model = ModelData(model_path)
+    model = Intents(model_path)
     preprocessor = PreProcessor("pt_core_news_sm")
     vocab = Vocab(model.intents, preprocessor)
     preprocessor.vocab = vocab
 
     intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents))
 
-    trainer = Trainer(model_path, preprocessor, vocab, intent_detector)
+    trainer = Trainer(model, preprocessor, vocab, intent_detector)
     trainer.train(10)
 
     print(trainer.accuracy())
@@ -56,7 +59,7 @@ if __name__ == "__main__":
     tests = {
         "yaml": yaml,
         "preprocessor": preprocessor,
-        "train": train,
+        "train_intent": trainIntent,
         "vocab": vocab
     }
 

@@ -1,6 +1,9 @@
 import torch
 from torch import nn
 
+def list_to_tensor(list):
+    return torch.tensor([list], dtype=torch.long)
+
 class IntentGRU(nn.Module):
     def __init__(self, vocab_size, embedding_dim, hidden_size, num_intents):
         super().__init__()

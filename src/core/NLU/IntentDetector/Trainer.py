@@ -2,17 +2,17 @@ from pathlib import Path
 from sys import path
 path.append(str(Path(__file__).parent.parent))
 
-from ...Yaml.YamlReader import ModelData
+from ...Yaml.YamlReader import Intents
 from ...PP.PreProcessor import PreProcessor
 from ...Vocabulary.Vocab import Vocab
-from .IntentGRU import IntentGRU
+from .IntentGRU import IntentGRU, list_to_tensor
 
 import torch
 import random
 
 class Trainer:
-    def __init__(self, model_path: str, preprocessor: PreProcessor, vocab: Vocab, intent_detector: IntentGRU):
-        self.model = ModelData(model_path)
+    def __init__(self, intents: Intents, preprocessor: PreProcessor, vocab: Vocab, intent_detector: IntentGRU):
+        self.intents = intents.intents
         self.preprocessor = preprocessor
         self.vocab = vocab
         self.intent_detector = intent_detector
@@ -22,7 +22,7 @@ class Trainer:
 
     def gen_samples(self):
         samples = []
-        for intent in self.model.intents:
+        for intent in self.intents:
             for phrase in intent["phrases"]:
                 samples.append((self.preprocessor.process(phrase), intent["name"]))
         return samples
@@ -35,10 +35,10 @@ class Trainer:
             for sample in samples:
                 x = sample[0].ids
                 
-                x = torch.tensor([x], dtype=torch.long)
+                x = list_to_tensor(x)
                 
                 y = self.vocab.get_intent_index(sample[1])
-                y = torch.tensor([y], dtype=torch.long)
+                y = list_to_tensor(y)
                 loss = self.intent_detector.train_step(x, y)
 
             if epoch % 10 == 0:

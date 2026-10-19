@@ -1,15 +1,45 @@
 import yaml
 
 
-class ModelData:
-    def __init__(self, path):
+class Configs:
+    def __init__(self, path: str):
         with open(path, "r", encoding="utf-8") as f:
             self.data = yaml.safe_load(f) or {}
 
         if not isinstance(self.data, dict):
             raise ValueError("A raiz do YAML deve ser um dicionário.")
 
-        self.configs = self.data.get("configs", {})
-        self.intents = self.data.get("intents", [])
-        self.entities = self.data.get("entities", [])
-        self.responses = self.data.get("responses", [])
+        self.general_configs = self.data.get("Configs", {})
+        self.intents_path = self.data.get("IntentsPath")
+        self.entities_path = self.data.get("EntitiesPath")
+        self.responses_path = self.data.get("ResponsesPath")
+
+        if self.intents_path:
+            self.intents = Intents(self.intents_path)
+        else:
+            self.intents = None
+
+        self.entities = None
+        self.responses = None
+
+    def save(self, path: str):
+        if self.intents and self.intents_path:
+            self.intents.save(self.intents_path)
+
+        with open(path, "w", encoding="utf-8") as f:
+            yaml.dump(self.data, f)
+
+
+class Intents:
+    def __init__(self, path):
+        with open(path, "r", encoding="utf-8") as f:
+            data = yaml.safe_load(f)
+
+        if not isinstance(data, list):
+            raise ValueError("A raiz do YAML deve ser uma lista.")
+
+        self.intents = data
+
+    def save(self, path: str):
+        with open(path, "w", encoding="utf-8") as f:
+            yaml.dump(self.intents, f)
