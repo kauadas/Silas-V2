@@ -35,7 +35,6 @@ rápido e com pouco consumo de hardware.
 
 
 ## NLG
-
     Ela recebe as informações disponíveis e as características
     comunicativas da mensagem, e seleciona e organiza o conteúdo
     para produzir uma resposta textual satisfátoria,

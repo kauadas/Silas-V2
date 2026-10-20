@@ -7,6 +7,7 @@ from src.core.PP.PreProcessor import PreProcessor
 from src.core.Vocabulary.Vocab import Vocab
 from src.core.NLU.IntentDetector.IntentGRU import IntentGRU
 from src.core.NLU.IntentDetector.Trainer import Trainer
+from src.core.NLU.IntentDetector.IntentIdentifier import IntentIdentifier
 
 
 
@@ -49,18 +50,32 @@ def trainIntent():
     intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents))
 
     trainer = Trainer(model, preprocessor, vocab, intent_detector)
-    trainer.train(10)
+    trainer.train(100)
+
+    trainer.save("intents.pt")
 
     print(trainer.accuracy())
 
+def intentIdentifier():
+    model_path = "intents.yml"
+    model = Intents(model_path)
+    preprocessor = PreProcessor("pt_core_news_sm")
+    vocab = Vocab(model.intents, preprocessor)
+    preprocessor.vocab = vocab
 
+    intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents))
+    intent_detector.load("intents.pt")
+
+    identifier = IntentIdentifier(vocab, intent_detector)
+    print(identifier.identify_intent("qual o clima para hoje?"))
 
 if __name__ == "__main__":
     tests = {
         "yaml": yaml,
         "preprocessor": preprocessor,
         "train_intent": trainIntent,
-        "vocab": vocab
+        "vocab": vocab,
+        "intents": intentIdentifier
     }
 
     test_ = input("Test: ")

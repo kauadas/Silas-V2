@@ -28,3 +28,7 @@ class IntentGRU(nn.Module):
         loss.backward()
         self.optimizer.step()
         return loss
+
+    def load(self, model_path):
+        self.load_state_dict(torch.load(model_path))
+        self.eval()

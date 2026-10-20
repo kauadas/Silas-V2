@@ -71,3 +71,12 @@
     - "me diga as horas"
     - "qual é o horário agora"
     - "pode me informar a hora"
+
+- name: weather_query
+  phrases: 
+    - "como está o clima"
+    - "qual o clima hoje"
+    - "qual o clima de hoje"
+    - "qual a previsão do tempo"
+    - "qual o clima de hoje"
+    - "qual a temperatura"

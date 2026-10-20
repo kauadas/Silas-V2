@@ -15,6 +15,9 @@ class Intent:
     name: str
     score: float
 
+    def __str__(self):
+        return f"{self.name}: {self.score}"
+
 @dataclass
 class ProcessedText:
     """Armazena as informações processadas do texto."""
