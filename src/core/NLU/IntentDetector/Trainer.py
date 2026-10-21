@@ -23,8 +23,8 @@ class Trainer:
     def gen_samples(self):
         samples = []
         for intent in self.intents:
-            for phrase in intent["phrases"]:
-                samples.append((self.preprocessor.process(phrase), intent["name"]))
+            for phrase in intent.phrases:
+                samples.append((self.preprocessor.process(phrase), intent.name))
         return samples
 
     def train(self, number_of_epochs):

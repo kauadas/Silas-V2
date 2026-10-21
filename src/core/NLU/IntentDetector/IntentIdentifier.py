@@ -1,16 +1,16 @@
 from .IntentGRU import IntentGRU, list_to_tensor
 from ...Vocabulary.Vocab import Vocab
-from ...Types import Intent
+from ...Types import ProcessedText, Intent
 import torch
 
 class IntentIdentifier:
-    def __init__(self, vocab: Vocab, intent_detector: IntentGRU):
+    def __init__(self, intents, vocab: Vocab, intent_detector: IntentGRU):
+        self.intents = intents
         self.vocab = vocab
         self.intent_detector = intent_detector
 
-    def identify_intent(self, text):
-        pt = self.vocab.PP.process(text)
-        x = pt.ids
+    def identify_intent(self, text: ProcessedText) -> list[tuple[Intent, float]]:
+        x = text.ids
         x = [i for i in x if i != -1]
         if len(x) == 0:
             return []
@@ -24,7 +24,7 @@ class IntentIdentifier:
         y_preds /= torch.max(y_preds)
         y_preds_sort = torch.argsort(y_preds, dim=1, descending=True)
         result_index = y_preds_sort.tolist()[0][:3]
-        intents = [self.vocab.intents[i]["name"] for i in result_index]
+        intents = [self.vocab.intents_name[i] for i in result_index]
         probs = [y_preds.tolist()[0][i] for i in result_index]
-        result = [Intent(intent, prob) for intent, prob in zip(intents, probs)]
+        result = [(self.intents.get_intent(intent), probs[i]) for i, intent in enumerate(intents)]
         return result

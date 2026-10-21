@@ -12,7 +12,7 @@ from src.core.NLU.IntentDetector.IntentIdentifier import IntentIdentifier
 
 
 def yaml():
-    model = Configs("configs.yml")
+    model = Configs("Configs.yml")
 
     print(model.general_configs)
     print(model.intents)
@@ -31,7 +31,7 @@ def vocab():
         return None
     
     preprocessor = PreProcessor("pt_core_news_sm")
-    vocab = Vocab(intents.intents, preprocessor)
+    vocab = Vocab(intents, preprocessor)
     preprocessor.vocab = vocab
 
     print(vocab.words)
@@ -44,10 +44,10 @@ def trainIntent():
     model_path = "intents.yml"
     model = Intents(model_path)
     preprocessor = PreProcessor("pt_core_news_sm")
-    vocab = Vocab(model.intents, preprocessor)
+    vocab = Vocab(model, preprocessor)
     preprocessor.vocab = vocab
 
-    intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents))
+    intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents_name))
 
     trainer = Trainer(model, preprocessor, vocab, intent_detector)
     trainer.train(100)
@@ -60,14 +60,15 @@ def intentIdentifier():
     model_path = "intents.yml"
     model = Intents(model_path)
     preprocessor = PreProcessor("pt_core_news_sm")
-    vocab = Vocab(model.intents, preprocessor)
+    vocab = Vocab(model, preprocessor)
     preprocessor.vocab = vocab
 
-    intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents))
+    intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents_name))
     intent_detector.load("intents.pt")
 
-    identifier = IntentIdentifier(vocab, intent_detector)
-    print(identifier.identify_intent("qual o clima para hoje?"))
+    identifier = IntentIdentifier(model, vocab, intent_detector)
+    input_ = preprocessor.process("qual o clima para hoje?")
+    print(identifier.identify_intent(input_))
 
 if __name__ == "__main__":
     tests = {

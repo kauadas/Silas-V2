@@ -13,10 +13,24 @@ class Message:
 class Intent:
     """Representa uma intenção na saida do Intent Recognition."""
     name: str
-    score: float
+    phrases: list[str]
+    entities_: list[str] | None = None
 
     def __str__(self):
-        return f"{self.name}: {self.score}"
+        return self.name
+
+    def __repr__(self):
+        return self.name
+    
+@dataclass
+class Entity:
+    """Representa uma entidade na saida do Entity Recognition."""
+    name: str
+    value: str | float | list
+
+class NLUOutput:
+    intents: dict[str, Intent]
+    entities: dict[str, Entity]
 
 @dataclass
 class ProcessedText:

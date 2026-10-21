@@ -1,15 +1,14 @@
 from ..levenshtein import similarity
 from ..PP.PreProcessor import PreProcessor
-
+from ..Yaml.YamlReader import Intents
 class Vocab:
-    def __init__(self, intents: list, PP: PreProcessor):
-        self.intents = intents
-        self.intents_name = [intent["name"] for intent in intents]
+    def __init__(self, intents: Intents, PP: PreProcessor):
+        self.intents_name = [str(intent) for intent in intents.intents]
         self.PP = PP
 
         self.words = []
-        for intent in intents:
-            for phrase in intent["phrases"]:
+        for intent in intents.intents:
+            for phrase in intent.phrases:
                 for word in self.PP.get_lemmas(phrase):
                     if word not in self.words:
                         self.words.append(word)
