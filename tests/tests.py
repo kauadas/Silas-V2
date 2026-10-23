@@ -8,6 +8,8 @@ from src.core.Vocabulary.Vocab import Vocab
 from src.core.NLU.IntentDetector.IntentGRU import IntentGRU
 from src.core.NLU.IntentDetector.Trainer import Trainer
 from src.core.NLU.IntentDetector.IntentIdentifier import IntentIdentifier
+from src.core.NLU.EntityExtractor.EntityIdentifier import EntityIdentifier
+from src.core.NLU.NaturalUnderstanding import NaturalUnderstanding
 
 
 
@@ -70,13 +72,39 @@ def intentIdentifier():
     input_ = preprocessor.process("qual o clima para hoje?")
     print(identifier.identify_intent(input_))
 
+
+def NLU():
+    model = Configs("Configs.yml")
+    intents = model.intents
+    entities = model.entities
+    if not intents or not entities:
+        return
+
+    preprocessor = PreProcessor("pt_core_news_sm")
+    vocab = Vocab(intents, preprocessor)
+    preprocessor.vocab = vocab
+
+    intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents_name))
+    intent_detector.load("intents.pt")
+
+    intent_identifier = IntentIdentifier(intents, vocab, intent_detector)
+
+    entity_identifier = EntityIdentifier(entities)
+
+    
+    naturalUnderstanding = NaturalUnderstanding(intents, entity_identifier, intent_identifier)
+
+    input_ = preprocessor.process("como está o clima em Pelotas?")
+    print(naturalUnderstanding.understand(input_))
+
 if __name__ == "__main__":
     tests = {
         "yaml": yaml,
         "preprocessor": preprocessor,
         "train_intent": trainIntent,
         "vocab": vocab,
-        "intents": intentIdentifier
+        "intents": intentIdentifier,
+        "NLU": NLU
     }
 
     test_ = input("Test: ")

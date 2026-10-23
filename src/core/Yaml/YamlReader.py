@@ -1,5 +1,5 @@
 import yaml
-from ..Types import Intent
+from ..Types import Intent, Entity
 
 class Configs:
     def __init__(self, path: str):
@@ -19,7 +19,12 @@ class Configs:
         else:
             self.intents = None
 
-        self.entities = None
+        if self.entities_path:
+            self.entities = Entities(self.entities_path)
+        else:
+            self.entities = None
+
+        
         self.responses = None
 
     def save(self, path: str):
@@ -39,6 +44,7 @@ class Intents:
             raise ValueError("A raiz do YAML deve ser uma lista.")
 
         self.intents = [Intent(intent["name"], phrases=intent["phrases"],entities_=intent.get("entities")) for intent in data]
+        
 
     def get_intent(self, name) -> Intent | None:
         for intent in self.intents:
@@ -46,5 +52,33 @@ class Intents:
                 return intent
 
     def save(self, path: str):
+        data = [intent.__dict__ for intent in self.intents]
         with open(path, "w", encoding="utf-8") as f:
-            yaml.dump(self.intents, f)
+            yaml.dump(data, f)
+
+    def __repr__(self) -> str:
+        return f"Intents({len(self.intents)} intents)"
+
+
+class Entities:
+    def __init__(self, path):
+        with open(path, "r", encoding="utf-8") as f:
+            data = yaml.safe_load(f)
+
+        if not isinstance(data, list):
+            raise ValueError("A raiz do YAML deve ser uma lista.")
+
+        self.entities = [Entity(entity["name"], methods=entity["methods"]) for entity in data]
+
+    def get_entity(self, name) -> Entity | None:
+        for entity in self.entities:
+            if entity.name == name:
+                return entity
+
+    def save(self, path: str):
+        data = [entity.__dict__ for entity in self.entities]
+        with open(path, "w", encoding="utf-8") as f:
+            yaml.dump(data, f)
+
+    def __repr__(self) -> str:
+        return f"Entities({len(self.entities)} entities)"

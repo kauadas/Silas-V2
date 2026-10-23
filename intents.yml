@@ -80,3 +80,11 @@
     - "qual a previsão do tempo"
     - "qual o clima de hoje"
     - "qual a temperatura"
+
+- name: weather_city_query
+  phrases:
+    - "qual o clima em"
+    - "qual o clima de"
+    - "qual o clima em"
+  entities:
+    - city

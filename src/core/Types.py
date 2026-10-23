@@ -26,11 +26,12 @@ class Intent:
 class Entity:
     """Representa uma entidade na saida do Entity Recognition."""
     name: str
-    value: str | float | list
+    methods: list
 
+@dataclass
 class NLUOutput:
-    intents: dict[str, Intent]
-    entities: dict[str, Entity]
+    intents: list[tuple[Intent, float]]
+    entities: dict
 
 @dataclass
 class ProcessedText:

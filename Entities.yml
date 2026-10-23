@@ -1,0 +1,4 @@
+- name: "city"
+  methods:
+    - "type": "list"
+      values: ["pelotas", "porto alegre"]

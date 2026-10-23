@@ -1,18 +1,15 @@
 from .EntityExtractor.EntityIdentifier import EntityIdentifier
 from .IntentDetector.IntentIdentifier import IntentIdentifier
-from .IntentDetector.IntentGRU import IntentGRU
-from ..Vocabulary.Vocab import Vocab
 from ..Types import ProcessedText, NLUOutput
 from ..Yaml.YamlReader import Intents
 
 class NaturalUnderstanding:
-    def __init__(self, intents: Intents, entities, vocab: Vocab, intent_detector: IntentGRU):
-        self.entities = entities
-        self.vocab = vocab
+    def __init__(self, intents: Intents, entity_identifier: EntityIdentifier, intent_identifier: IntentIdentifier):
+
         self.intents = intents
-        self.intent_detector = intent_detector
-        self.entity_identifier = EntityIdentifier(entities)
-        self.intent_identifier = IntentIdentifier(intents, vocab, intent_detector)
+
+        self.entity_identifier = entity_identifier
+        self.intent_identifier = intent_identifier
 
     def extract_entities(self, entity, text: ProcessedText):
         return self.entity_identifier.identify(entity, text)
@@ -31,7 +28,10 @@ class NaturalUnderstanding:
 
             entities = intent.entities_ or []
             for entity in entities:
-                pass
+                entities_dict[entity] = self.extract_entities(entity, text)
+                
+
+        return NLUOutput(intents, entities_dict)
 
         
 
