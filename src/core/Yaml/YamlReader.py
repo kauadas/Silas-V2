@@ -1,5 +1,5 @@
 import yaml
-from ..Types import Intent, Entity
+from ..Types import Intent, Entity, Response
 
 class Configs:
     def __init__(self, path: str):
@@ -24,8 +24,11 @@ class Configs:
         else:
             self.entities = None
 
-        
-        self.responses = None
+        if self.responses_path:
+            self.responses = Responses(self.responses_path)
+            
+        else:
+            self.responses = None
 
     def save(self, path: str):
         if self.intents and self.intents_path:
@@ -82,3 +85,28 @@ class Entities:
 
     def __repr__(self) -> str:
         return f"Entities({len(self.entities)} entities)"
+
+
+class Responses:
+    def __init__(self, path):
+        with open(path, "r", encoding="utf-8") as f:
+            data = yaml.safe_load(f)
+
+        if not isinstance(data, list):
+            raise ValueError("A raiz do YAML deve ser uma lista.")
+        
+
+        self.responses = [Response(response["name"], responses=response["responses"]) for response in data]
+
+    def get_response(self, name) -> Response | None:
+        for response in self.responses:
+            if response.name == name:
+                return response
+
+    def save(self, path: str):
+        data = [response.__dict__ for response in self.responses]
+        with open(path, "w", encoding="utf-8") as f:
+            yaml.dump(data, f)
+
+    def __repr__(self) -> str:
+        return f"Responses({len(self.responses)} responses)"

@@ -5,11 +5,14 @@ path.append(str(Path(__file__).parent.parent))
 from src.core.Yaml.YamlReader import Configs, Intents
 from src.core.PP.PreProcessor import PreProcessor
 from src.core.Vocabulary.Vocab import Vocab
+
 from src.core.NLU.IntentDetector.IntentGRU import IntentGRU
 from src.core.NLU.IntentDetector.Trainer import Trainer
 from src.core.NLU.IntentDetector.IntentIdentifier import IntentIdentifier
 from src.core.NLU.EntityExtractor.EntityIdentifier import EntityIdentifier
 from src.core.NLU.NaturalUnderstanding import NaturalUnderstanding
+
+from src.core.NLG.TextGenerator import TextGenerator
 
 
 
@@ -97,6 +100,17 @@ def NLU():
     input_ = preprocessor.process("como está o clima em Pelotas?")
     print(naturalUnderstanding.understand(input_))
 
+
+def NLG():
+    model = Configs("Configs.yml")
+    responses = model.responses
+    if not responses:
+        return
+
+    textGenerator = TextGenerator(responses)
+
+    print(textGenerator.generate_text("meet", {"name": "Kua"}))
+
 if __name__ == "__main__":
     tests = {
         "yaml": yaml,
@@ -104,7 +118,8 @@ if __name__ == "__main__":
         "train_intent": trainIntent,
         "vocab": vocab,
         "intents": intentIdentifier,
-        "NLU": NLU
+        "NLU": NLU,
+        "NLG": NLG
     }
 
     test_ = input("Test: ")

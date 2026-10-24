@@ -29,6 +29,12 @@ class Entity:
     methods: list
 
 @dataclass
+class Response:
+    """Representa uma lista de respostas."""
+    name: str
+    responses: list[str]
+
+@dataclass
 class NLUOutput:
     intents: list[tuple[Intent, float]]
     entities: dict

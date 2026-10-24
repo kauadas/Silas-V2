@@ -1,0 +1,18 @@
+- name: "apresentation"
+  responses:
+    - "Olá, meu nome é Silas. Sou um bot de conversação que pode executar funções e manter uma conversação simples."
+
+- name: "goodbye"
+  responses:
+    - "Tchau, volte sempre!"
+
+- name: "greeting"
+  responses:
+    - "Olá!"
+    - "Bom dia!"
+
+- name: "meet"
+  responses:
+    - "Olá! {name}, eu sou Silas. Sou um bot de conversação que pode executar funções e manter uma conversação simples."
+    - "Bom dia! {name}, eu sou Silas. Sou um bot de conversação que pode executar funções e manter uma conversação simples."
+    - "Olá! {name}, eu sou Silas. Sou um bot de conversação que pode executar funções e manter uma conversação simples. Como posso ajudar?"

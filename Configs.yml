@@ -3,3 +3,4 @@ Configs:
 
 IntentsPath: "/home/kstocker/Documentos/programação/Silas V2/intents.yml"
 EntitiesPath: "/home/kstocker/Documentos/programação/Silas V2/Entities.yml"
+ResponsesPath: "/home/kstocker/Documentos/programação/Silas V2/Responses.yml"
