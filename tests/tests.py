@@ -14,6 +14,8 @@ from src.core.NLU.NaturalUnderstanding import NaturalUnderstanding
 
 from src.core.NLG.TextGenerator import TextGenerator
 
+from src.core.FC.FunctionCalling import FunctionCalling
+
 
 
 def yaml():
@@ -111,6 +113,10 @@ def NLG():
 
     print(textGenerator.generate_text("meet", {"name": "Kua"}))
 
+def FC():
+    functionCalling = FunctionCalling()
+    print(functionCalling.call("add", 1, 2))
+
 if __name__ == "__main__":
     tests = {
         "yaml": yaml,
@@ -119,7 +125,8 @@ if __name__ == "__main__":
         "vocab": vocab,
         "intents": intentIdentifier,
         "NLU": NLU,
-        "NLG": NLG
+        "NLG": NLG,
+        "FC": FC
     }
 
     test_ = input("Test: ")

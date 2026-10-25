@@ -1,3 +1,4 @@
 *.pyc
 ./venv/*
 *.pt
+src/tools/plugins/*

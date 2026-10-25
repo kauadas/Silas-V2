@@ -15,6 +15,7 @@ class Intent:
     name: str
     phrases: list[str]
     entities_: list[str] | None = None
+    functions: list[str] | None = None
 
     def __str__(self):
         return self.name
