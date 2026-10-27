@@ -14,7 +14,7 @@ class Intent:
     """Representa uma intenção na saida do Intent Recognition."""
     name: str
     phrases: list[str]
-    entities_: list[str] | None = None
+    entities_: list[dict] | None = None
     functions: list[str] | None = None
 
     def __str__(self):

@@ -2,9 +2,9 @@ from pathlib import Path
 from sys import path
 path.append(str(Path(__file__).parent.parent))
 
-from ...Yaml.YamlReader import Intents
-from ...PP.PreProcessor import PreProcessor
-from ...Vocabulary.Vocab import Vocab
+from ...Yaml import Intents
+from ...PreProcessor import PreProcessor
+from ...Vocab import Vocab
 from .IntentGRU import IntentGRU, list_to_tensor
 
 import torch

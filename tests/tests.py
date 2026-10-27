@@ -2,9 +2,9 @@ from pathlib import Path
 from sys import path
 path.append(str(Path(__file__).parent.parent))
 
-from src.core.Yaml.YamlReader import Configs, Intents
-from src.core.PP.PreProcessor import PreProcessor
-from src.core.Vocabulary.Vocab import Vocab
+from src.core.Yaml import Configs, Intents
+from src.core.PreProcessor import PreProcessor
+from src.core.Vocab import Vocab
 
 from src.core.NLU.IntentDetector.IntentGRU import IntentGRU
 from src.core.NLU.IntentDetector.Trainer import Trainer
@@ -12,10 +12,15 @@ from src.core.NLU.IntentDetector.IntentIdentifier import IntentIdentifier
 from src.core.NLU.EntityExtractor.EntityIdentifier import EntityIdentifier
 from src.core.NLU.NaturalUnderstanding import NaturalUnderstanding
 
-from src.core.NLG.TextGenerator import TextGenerator
+from src.core.TextGenerator import TextGenerator
 
-from core.FunctionCalling import FunctionCalling
+from src.core.FunctionCalling import FunctionCalling
 
+from src.core.Context import Context
+
+from src.core.DialogueManager import DialogueManager
+
+from src.core.Types import Message
 
 
 def yaml():
@@ -57,7 +62,7 @@ def trainIntent():
     intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents_name))
 
     trainer = Trainer(model, preprocessor, vocab, intent_detector)
-    trainer.train(100)
+    trainer.train(int(input("Epochs: ")))
 
     trainer.save("intents.pt")
 
@@ -99,7 +104,7 @@ def NLU():
     
     naturalUnderstanding = NaturalUnderstanding(intents, entity_identifier, intent_identifier)
 
-    input_ = preprocessor.process("como está o clima em Pelotas?")
+    input_ = preprocessor.process("como está o clima em ?")
     print(naturalUnderstanding.understand(input_))
 
 
@@ -115,7 +120,39 @@ def NLG():
 
 def FC():
     functionCalling = FunctionCalling()
-    print(functionCalling.call("add", 1, 2))
+    Ctx = Context()
+    Ctx.last_entities = {"a": 1, "b": 2}
+    print(functionCalling.call("add", Ctx))
+
+
+def DM():
+    cfg = Configs("Configs.yml")
+    intents = cfg.intents
+    entities = cfg.entities
+
+    preprocessor = PreProcessor("pt_core_news_sm")
+    vocab = Vocab(intents, preprocessor)
+    preprocessor.vocab = vocab
+
+    intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents_name))
+    intent_detector.load("intents.pt")
+
+    entity_identifier = EntityIdentifier(entities)
+    intent_identifier = IntentIdentifier(intents, vocab, intent_detector)
+
+    naturalUnderstanding = NaturalUnderstanding(intents, entity_identifier, intent_identifier)
+
+    textGenerator = TextGenerator(cfg.responses)
+
+    functionCalling = FunctionCalling()
+
+    DM = DialogueManager(Context(), preprocessor, naturalUnderstanding, functionCalling, textGenerator)
+
+    while True:
+        message = Message("user", input("User: "))
+        response = DM.process(message)
+
+        print(response)
 
 if __name__ == "__main__":
     tests = {
@@ -126,7 +163,8 @@ if __name__ == "__main__":
         "intents": intentIdentifier,
         "NLU": NLU,
         "NLG": NLG,
-        "FC": FC
+        "FC": FC,
+        "DM": DM
     }
 
     test_ = input("Test: ")

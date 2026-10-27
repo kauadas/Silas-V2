@@ -1,5 +1,5 @@
 import yaml
-from ..Types import Intent, Entity, Response
+from .Types import Intent, Entity, Response
 
 class Configs:
     def __init__(self, path: str):
@@ -46,7 +46,7 @@ class Intents:
         if not isinstance(data, list):
             raise ValueError("A raiz do YAML deve ser uma lista.")
 
-        self.intents = [Intent(intent["name"], phrases=intent["phrases"],entities_=intent.get("entities")) for intent in data]
+        self.intents = [Intent(intent["name"], phrases=intent["phrases"],entities_=intent.get("entities"), functions=intent.get("functions")) for intent in data]
         
 
     def get_intent(self, name) -> Intent | None:

@@ -2,3 +2,8 @@
   methods:
     - "type": "list"
       values: ["pelotas", "porto alegre"]
+
+- name: "number"
+  methods:
+    - "type": "regex"
+      patterns: ["[0-9]+"]

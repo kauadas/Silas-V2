@@ -8,8 +8,8 @@
     - "bom dia"
     - "boa noite"
     - "boa tarde"
-    - "como vai"
-    - "tudo bem"
+    - "como vai?"
+    - "tudo bem?"
 
 - name: goodbye
   phrases:
@@ -71,6 +71,8 @@
     - "me diga as horas"
     - "qual é o horário agora"
     - "pode me informar a hora"
+  functions:
+    - time
 
 - name: weather_query
   phrases: 
@@ -81,10 +83,32 @@
     - "qual o clima de hoje"
     - "qual a temperatura"
 
-- name: weather_city_query
-  phrases:
-    - "qual o clima em"
-    - "qual o clima de"
-    - "qual o clima em"
   entities:
-    - city
+    - name: city
+      type: "city"
+      opcional: true
+
+  functions:
+    - weather
+
+  
+
+- name: sum
+  phrases:
+    - "soma"
+    - "soma de"
+    - "somar"
+    - "somar de"
+    - "quanto é + ?"
+    - "qual a soma de + ?"
+  functions:
+    - sum
+    
+  entities:
+    - name: a
+      type: "number"
+      opcional: false
+
+    - name: b
+      type: "number"
+      opcional: false

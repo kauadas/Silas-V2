@@ -1,7 +1,7 @@
 import re
 from ...levenshtein import similarity
 from ...Types import ProcessedText
-from ...Yaml.YamlReader import Entities
+from ...Yaml import Entities
 
 
 class EntityIdentifier:

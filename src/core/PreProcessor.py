@@ -1,5 +1,5 @@
 import spacy
-from ..Types import ProcessedText
+from .Types import ProcessedText
 
 class PreProcessor:
     """Pré-processador de texto.

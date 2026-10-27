@@ -1,6 +1,6 @@
 import torch
 from torch import nn
-
+from torch.nn.functional import softmax
 def list_to_tensor(list):
     return torch.tensor([list], dtype=torch.long)
 
@@ -28,6 +28,15 @@ class IntentGRU(nn.Module):
         loss.backward()
         self.optimizer.step()
         return loss
+
+    def predict(self, x):
+        self.eval()
+
+        with torch.no_grad():
+            logits = self.forward(x)
+            probs = softmax(logits, dim=1)
+
+        return probs
 
     def load(self, model_path):
         self.load_state_dict(torch.load(model_path))

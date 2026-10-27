@@ -1,5 +1,5 @@
 from .IntentGRU import IntentGRU, list_to_tensor
-from ...Vocabulary.Vocab import Vocab
+from ...Vocab import Vocab
 from ...Types import ProcessedText, Intent
 import torch
 
@@ -16,12 +16,12 @@ class IntentIdentifier:
             return []
         
         x = list_to_tensor(x)
-        y_preds = self.intent_detector.forward(x)
+        y_preds = self.intent_detector.predict(x)
 
         if torch.max(y_preds) < 0:
             return []
         
-        y_preds /= torch.max(y_preds)
+        
         y_preds_sort = torch.argsort(y_preds, dim=1, descending=True)
         result_index = y_preds_sort.tolist()[0][:3]
         intents = [self.vocab.intents_name[i] for i in result_index]

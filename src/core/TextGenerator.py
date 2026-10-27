@@ -1,5 +1,8 @@
-from ..Yaml.YamlReader import Responses
+from .Yaml import Responses
 import random
+import re
+
+pattern = r"\{(.+?)\}"
 
 class TextGenerator:
     def __init__(self, responses: Responses):
@@ -12,18 +15,16 @@ class TextGenerator:
 
         possibilities = []
         for response in response_.responses:
+            keys = re.findall(pattern, response)
             valid = True
-            for key in variables.keys():
-                if key not in response:
+            for key in keys:
+                if key not in variables:
                     valid = False
                     break
 
             if valid:
                 possibilities.append(response)
-
-        if not possibilities:
-            return None
-
+                
         placeholder_response = random.choice(possibilities)
         response = placeholder_response.format(**variables)
 

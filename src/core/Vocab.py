@@ -1,6 +1,6 @@
-from ..levenshtein import similarity
-from ..PP.PreProcessor import PreProcessor
-from ..Yaml.YamlReader import Intents
+from .levenshtein import similarity
+from .PreProcessor import PreProcessor
+from .Yaml import Intents
 class Vocab:
     def __init__(self, intents: Intents, PP: PreProcessor):
         self.intents_name = [str(intent) for intent in intents.intents]
