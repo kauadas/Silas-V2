@@ -30,8 +30,6 @@ class IntentGRU(nn.Module):
         return loss
 
     def predict(self, x):
-        self.eval()
-
         with torch.no_grad():
             logits = self.forward(x)
             probs = softmax(logits, dim=1)
