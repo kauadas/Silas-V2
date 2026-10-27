@@ -14,7 +14,7 @@ from src.core.NLU.NaturalUnderstanding import NaturalUnderstanding
 
 from src.core.NLG.TextGenerator import TextGenerator
 
-from src.core.FC.FunctionCalling import FunctionCalling
+from core.FunctionCalling import FunctionCalling
 
 
 
