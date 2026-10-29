@@ -42,7 +42,7 @@ class Trainer:
                 loss = self.intent_detector.train_step(x, y)
 
             if epoch % 10 == 0:
-                print(f"Epoch {epoch}: {loss}")
+                print(f"Epoch {epoch}: {loss}", end="\r", flush=True)
 
     def accuracy(self):
         samples = self.gen_samples()

@@ -1,8 +1,14 @@
 import yaml
 from .Types import Intent, Entity, Response
 
+
+def dump_yaml(data, path: str):
+    with open(path, "w", encoding="utf-8") as f:
+        yaml.dump(data, f, indent=4, allow_unicode=True, sort_keys=False, line_break="\n\n")
+
 class Configs:
     def __init__(self, path: str):
+        self.path = path
         with open(path, "r", encoding="utf-8") as f:
             self.data = yaml.safe_load(f) or {}
 
@@ -17,25 +23,31 @@ class Configs:
         if self.intents_path:
             self.intents = Intents(self.intents_path)
         else:
-            self.intents = None
+            return ValueError("IntentsPath not found")
 
         if self.entities_path:
             self.entities = Entities(self.entities_path)
         else:
-            self.entities = None
+            self.entities
 
         if self.responses_path:
             self.responses = Responses(self.responses_path)
             
         else:
-            self.responses = None
+            return ValueError("ResponsesPath not found")
 
     def save(self, path: str):
         if self.intents and self.intents_path:
             self.intents.save(self.intents_path)
 
-        with open(path, "w", encoding="utf-8") as f:
-            yaml.dump(self.data, f)
+        if self.entities and self.entities_path:
+            self.entities.save(self.entities_path)
+
+        if self.responses and self.responses_path:
+            self.responses.save(self.responses_path)
+
+        dump_yaml(self.data, path)
+
 
 
 class Intents:
@@ -46,7 +58,7 @@ class Intents:
         if not isinstance(data, list):
             raise ValueError("A raiz do YAML deve ser uma lista.")
 
-        self.intents = [Intent(intent["name"], phrases=intent["phrases"],entities_=intent.get("entities"), functions=intent.get("functions")) for intent in data]
+        self.intents = [Intent(intent["name"], phrases=intent["phrases"],entities_=intent.get("entities", []), functions=intent.get("functions", [])) for intent in data]
         
 
     def get_intent(self, name) -> Intent | None:
@@ -55,9 +67,24 @@ class Intents:
                 return intent
 
     def save(self, path: str):
-        data = [intent.__dict__ for intent in self.intents]
-        with open(path, "w", encoding="utf-8") as f:
-            yaml.dump(data, f)
+        data = []
+        print()
+        for intent in self.intents:
+            intent_data = {
+                "name": intent.name,
+                "phrases": intent.phrases,
+            }
+
+            if intent.entities_:
+                intent_data["entities"] = intent.entities_
+
+            if intent.functions:
+                intent_data["functions"] = intent.functions
+
+            data.append(intent_data)
+        print(data)
+
+        dump_yaml(data, path)
 
     def __repr__(self) -> str:
         return f"Intents({len(self.intents)} intents)"
@@ -80,8 +107,7 @@ class Entities:
 
     def save(self, path: str):
         data = [entity.__dict__ for entity in self.entities]
-        with open(path, "w", encoding="utf-8") as f:
-            yaml.dump(data, f)
+        dump_yaml(data, path)
 
     def __repr__(self) -> str:
         return f"Entities({len(self.entities)} entities)"
@@ -105,8 +131,10 @@ class Responses:
 
     def save(self, path: str):
         data = [response.__dict__ for response in self.responses]
-        with open(path, "w", encoding="utf-8") as f:
-            yaml.dump(data, f)
+        print(data[-1])
+        dump_yaml(data, path)
 
     def __repr__(self) -> str:
         return f"Responses({len(self.responses)} responses)"
+
+

@@ -1,114 +1,99 @@
-- name: greeting
-  phrases:
-    - "oi"
-    - "olá"
-    - "e aí"
-    - "eai"
-    - "opa"
-    - "bom dia"
-    - "boa noite"
-    - "boa tarde"
-    - "como vai?"
-    - "tudo bem?"
-
-- name: goodbye
-  phrases:
-    - "tchau"
-    - "adeus"
-    - "vou embora"
-    - "até mais"
-    - "até logo"
-    - "boa noite"
-    - "até amanhã"
-    - "falou"
-    - "preciso ir"
-
-- name: thanks
-  phrases:
-    - "obrigado"
-    - "obrigada"
-    - "valeu"
-    - "muito obrigado"
-    - "agradeço pela ajuda"
-    - "brigadão"
-
-- name: apology
-  phrases:
-    - "desculpa"
-    - "me desculpe"
-    - "foi mal"
-    - "perdão"
-    - "não foi minha intenção"
-
-- name: help
-  phrases:
-    - "me ajuda"
-    - "preciso de ajuda"
-    - "pode me ajudar"
-    - "como você pode me ajudar"
-    - "o que você sabe fazer"
-
-- name: identity_query
-  phrases:
-    - "quem é você"
-    - "qual é o seu nome"
-    - "como você se chama"
-    - "o que você é"
-    - "me fale sobre você"
-
-- name: capabilities_query
-  phrases:
-    - "quais são suas funções"
-    - "o que você consegue fazer"
-    - "quais são suas capacidades"
-    - "como você funciona"
-    - "quais tarefas você realiza"
-
-- name: time_query
-  phrases:
-    - "que horas são"
-    - "qual é a hora atual"
-    - "me diga as horas"
-    - "qual é o horário agora"
-    - "pode me informar a hora"
-  functions:
+-   name: greeting
+    phrases:
+    - oi
+    - olá
+    - e aí
+    - eai
+    - opa
+    - bom dia
+    - boa noite
+    - boa tarde
+    - como vai?
+    - tudo bem?
+-   name: goodbye
+    phrases:
+    - tchau
+    - adeus
+    - vou embora
+    - até mais
+    - até logo
+    - boa noite
+    - até amanhã
+    - falou
+    - preciso ir
+-   name: thanks
+    phrases:
+    - obrigado
+    - obrigada
+    - valeu
+    - muito obrigado
+    - agradeço pela ajuda
+    - brigadão
+-   name: apology
+    phrases:
+    - desculpa
+    - me desculpe
+    - foi mal
+    - perdão
+    - não foi minha intenção
+-   name: help
+    phrases:
+    - me ajuda
+    - preciso de ajuda
+    - pode me ajudar
+    - como você pode me ajudar
+    - o que você sabe fazer
+-   name: identity_query
+    phrases:
+    - quem é você
+    - qual é o seu nome
+    - como você se chama
+    - o que você é
+    - me fale sobre você
+-   name: capabilities_query
+    phrases:
+    - quais são suas funções
+    - o que você consegue fazer
+    - quais são suas capacidades
+    - como você funciona
+    - quais tarefas você realiza
+-   name: time_query
+    phrases:
+    - que horas são
+    - qual é a hora atual
+    - me diga as horas
+    - qual é o horário agora
+    - pode me informar a hora
+    functions:
     - time
-
-- name: weather_query
-  phrases: 
-    - "como está o clima"
-    - "qual o clima hoje"
-    - "qual o clima de hoje"
-    - "qual a previsão do tempo"
-    - "qual o clima de hoje"
-    - "qual a temperatura"
-
-  entities:
-    - name: city
-      type: "city"
-      opcional: true
-
-  functions:
+-   name: weather_query
+    phrases:
+    - como está o clima
+    - qual o clima hoje
+    - qual o clima de hoje
+    - qual a previsão do tempo
+    - qual o clima de hoje
+    - qual a temperatura
+    entities:
+    -   name: city
+        type: city
+        opcional: true
+    functions:
     - weather
-
-  
-
-- name: sum
-  phrases:
-    - "soma"
-    - "soma de"
-    - "somar"
-    - "somar de"
-    - "quanto é + ?"
-    - "qual a soma de + ?"
-  functions:
+-   name: sum
+    phrases:
+    - soma
+    - soma de
+    - somar
+    - somar de
+    - quanto é + ?
+    - qual a soma de + ?
+    entities:
+    -   name: a
+        type: number
+        opcional: false
+    -   name: b
+        type: number
+        opcional: false
+    functions:
     - sum
-    
-  entities:
-    - name: a
-      type: "number"
-      opcional: false
-
-    - name: b
-      type: "number"
-      opcional: false

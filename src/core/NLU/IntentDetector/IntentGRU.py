@@ -5,8 +5,10 @@ def list_to_tensor(list):
     return torch.tensor([list], dtype=torch.long)
 
 class IntentGRU(nn.Module):
-    def __init__(self, vocab_size, embedding_dim, hidden_size, num_intents):
+    def __init__(self, vocab_size, num_intents):
         super().__init__()
+        embedding_dim = 41
+        hidden_size = 64
         self.embedding = nn.Embedding(vocab_size, embedding_dim)
         self.gru = nn.GRU(embedding_dim, hidden_size, batch_first=True)
         self.output = nn.Linear(hidden_size, num_intents)

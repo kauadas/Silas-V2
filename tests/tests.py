@@ -31,6 +31,8 @@ def yaml():
     print(model.entities)
     print(model.responses)
 
+    model.save("Configs.yml")
+
 def preprocessor():
     preprocessor = PreProcessor("pt_core_news_sm")
     processed = preprocessor.process("Oi, tudo bem?")
@@ -59,7 +61,7 @@ def trainIntent():
     vocab = Vocab(model, preprocessor)
     preprocessor.vocab = vocab
 
-    intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents_name))
+    intent_detector = IntentGRU(len(vocab.words), len(vocab.intents_name))
 
     trainer = Trainer(model, preprocessor, vocab, intent_detector)
     trainer.train(int(input("Epochs: ")))
@@ -75,7 +77,7 @@ def intentIdentifier():
     vocab = Vocab(model, preprocessor)
     preprocessor.vocab = vocab
 
-    intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents_name))
+    intent_detector = IntentGRU(len(vocab.words), len(vocab.intents_name))
     intent_detector.load("intents.pt")
 
     identifier = IntentIdentifier(model, vocab, intent_detector)
@@ -94,7 +96,7 @@ def NLU():
     vocab = Vocab(intents, preprocessor)
     preprocessor.vocab = vocab
 
-    intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents_name))
+    intent_detector = IntentGRU(len(vocab.words), len(vocab.intents_name))
     intent_detector.load("intents.pt")
 
     intent_identifier = IntentIdentifier(intents, vocab, intent_detector)
@@ -134,7 +136,7 @@ def DM():
     vocab = Vocab(intents, preprocessor)
     preprocessor.vocab = vocab
 
-    intent_detector = IntentGRU(len(vocab.words), 41, 64, len(vocab.intents_name))
+    intent_detector = IntentGRU(len(vocab.words), len(vocab.intents_name))
     intent_detector.load("intents.pt")
 
     entity_identifier = EntityIdentifier(entities)
