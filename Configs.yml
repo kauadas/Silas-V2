@@ -1,9 +1,0 @@
-Configs:
-    model_intents: intents.pt
-    model_params:
-        vocab_size: 79
-        num_intents: 10
-    model_spacy: pt_core_news_sm
-EntitiesPath: /home/kstocker/Documentos/programação/Silas V2/Entities.yml
-IntentsPath: /home/kstocker/Documentos/programação/Silas V2/intents.yml
-ResponsesPath: /home/kstocker/Documentos/programação/Silas V2/Responses.yml

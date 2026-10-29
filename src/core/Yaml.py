@@ -58,7 +58,8 @@ class Intents:
         if not isinstance(data, list):
             raise ValueError("A raiz do YAML deve ser uma lista.")
 
-        self.intents = [Intent(intent["name"], phrases=intent["phrases"],entities_=intent.get("entities", []), functions=intent.get("functions", [])) for intent in data]
+        self.intents = [Intent(intent["name"], phrases=intent["phrases"],entities_=intent.get("entities", []),
+                                functions=intent.get("functions", []), responses=intent.get("response", None)) for intent in data]
         
 
     def get_intent(self, name) -> Intent | None:
@@ -80,6 +81,9 @@ class Intents:
 
             if intent.functions:
                 intent_data["functions"] = intent.functions
+
+            if intent.responses:
+                intent_data["response"] = intent.responses
 
             data.append(intent_data)
         

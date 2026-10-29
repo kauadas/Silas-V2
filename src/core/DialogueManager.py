@@ -19,9 +19,12 @@ class DialogueManager:
                 self.functionCalling.call(function, self.context)
 
 
-    def gen_response(self, intent_name: str):
-        if not self.context.gen_intent:
-            self.context.gen_intent = intent_name
+    def gen_response(self, intent: Intent):
+        if intent.responses:
+            self.context.gen_intent = intent.responses
+            
+        elif not self.context.gen_intent:
+            self.context.gen_intent = intent.name
 
         response = self.textGenerator.generate_text(self.context.gen_intent, self.context.variables)
         if response:
@@ -40,7 +43,7 @@ class DialogueManager:
             self.context.update(intent, Understood.entities, message, "")
 
             self.call_functions(intent)
-            return self.gen_response(intent.name)
+            return self.gen_response(intent)
             
 
         
