@@ -68,7 +68,7 @@ class Intents:
 
     def save(self, path: str):
         data = []
-        print()
+        
         for intent in self.intents:
             intent_data = {
                 "name": intent.name,
@@ -82,7 +82,7 @@ class Intents:
                 intent_data["functions"] = intent.functions
 
             data.append(intent_data)
-        print(data)
+        
 
         dump_yaml(data, path)
 
@@ -131,7 +131,7 @@ class Responses:
 
     def save(self, path: str):
         data = [response.__dict__ for response in self.responses]
-        print(data[-1])
+        
         dump_yaml(data, path)
 
     def __repr__(self) -> str:
