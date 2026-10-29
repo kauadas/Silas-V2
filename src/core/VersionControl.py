@@ -23,6 +23,7 @@ class VersionControl:
         num_intents = model_params.get("num_intents", 0)
 
         if vocab_size != len(self.vocab.words) or num_intents != len(self.vocab.intents_name):
+            print("Model incompatible with actual structure retraining...")
             return self.trainIntent()
 
         else:

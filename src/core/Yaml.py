@@ -23,18 +23,18 @@ class Configs:
         if self.intents_path:
             self.intents = Intents(self.intents_path)
         else:
-            return ValueError("IntentsPath not found")
+            raise AttributeError("IntentsPath not found")
 
         if self.entities_path:
             self.entities = Entities(self.entities_path)
         else:
-            self.entities
+            self.entities = None
 
         if self.responses_path:
             self.responses = Responses(self.responses_path)
             
         else:
-            return ValueError("ResponsesPath not found")
+            raise AttributeError("ResponsesPath not found")
 
     def save(self, path: str):
         if self.intents and self.intents_path:
@@ -106,7 +106,14 @@ class Entities:
                 return entity
 
     def save(self, path: str):
-        data = [entity.__dict__ for entity in self.entities]
+        data = []
+        for entity in self.entities:
+            entity_data = {
+                "name": entity.name,
+                "methods": entity.methods
+            }
+            data.append(entity_data)
+
         dump_yaml(data, path)
 
     def __repr__(self) -> str:
