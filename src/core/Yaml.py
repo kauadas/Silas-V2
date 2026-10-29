@@ -4,7 +4,7 @@ from .Types import Intent, Entity, Response
 
 def dump_yaml(data, path: str):
     with open(path, "w", encoding="utf-8") as f:
-        yaml.dump(data, f, indent=4, allow_unicode=True, sort_keys=False, line_break="\n\n")
+        yaml.safe_dump(data, f, indent=4, allow_unicode=True, sort_keys=False, line_break="\n\n")
 
 class Configs:
     def __init__(self, path: str):
