@@ -18,4 +18,5 @@ class FunctionCalling:
             return tool["function"](Session, **kwargs)
         
         except Exception as e:
+            print("error", e)
             return f"Error: {e}"

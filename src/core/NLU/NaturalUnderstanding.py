@@ -40,25 +40,26 @@ class NaturalUnderstanding:
         new_probs = []
 
         entities_dict = {}
+        missing_entities = {}
         for intent, prob in intents:
             intent = self.intents.get_intent(intent.name)
             if intent is None:
                 continue
 
             entities = intent.entities_ or []
+            
             for entity in entities:
                 entities_dict[entity["name"]] = self.extract_entities(entity["type"], text)
 
                 if (not entity["opcional"]) and len(entities_dict[entity["name"]]) == 0:
-                    prob = 0
-                    break
+                    missing_entities[entity["name"]] = entity["type"]
 
             prob = (prob + self.calc_update_probs_with_entity(intent, entities_dict)) if prob > 0 else 0
 
             new_probs.append((intent, prob))
 
         new_probs = sorted(new_probs, key=lambda x: x[1], reverse=True)
-        return NLUOutput(new_probs, entities_dict)
+        return NLUOutput(new_probs, entities_dict, missing_entities)
 
         
 

@@ -40,6 +40,7 @@ class Response:
 class NLUOutput:
     intents: list[tuple[Intent, float]]
     entities: dict
+    missing_entities: dict
 
 @dataclass
 class ProcessedText:
