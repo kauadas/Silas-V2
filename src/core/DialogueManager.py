@@ -42,8 +42,9 @@ class DialogueManager:
     def handle_entity(self, session: Session, processedText):
         name, type = session.variables["entity"]
         entity = self.naturalUnderstanding.entity_identifier.identify(type, processedText)
-        session.last_entities[name] = entity
-        session.variables["missing_entities"].pop(name)
+        if entity:
+            session.last_entities[name] = entity
+            session.variables["missing_entities"].pop(name)
 
         return self.process_intent(session, session.last_entities,
                                     session.variables["missing_entities"], session.last_message,
@@ -63,7 +64,6 @@ class DialogueManager:
         if isinstance(intent, Intent):
             session.update(intent, entities, message, "")
 
-            print(entities, missing_entities)
             if len(missing_entities):
                 self.await_entity(session, missing_entities)
             else:
