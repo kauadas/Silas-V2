@@ -1,5 +1,5 @@
 from .Types import Message, Intent
-class Context:
+class Session:
     def __init__(self):
         self.last_intent = None
         self.gen_intent = ""

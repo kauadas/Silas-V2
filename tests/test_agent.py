@@ -10,5 +10,5 @@ while True:
     message = input("User: ")
     if message == "!exit":
         break
-    response = agent.process("user", message)
+    response = agent.process("0", "user", message)
     print(response)

@@ -16,7 +16,7 @@ from src.core.TextGenerator import TextGenerator
 
 from src.core.FunctionCalling import FunctionCalling
 
-from src.core.Context import Context
+from src.core.Session import Session
 
 from src.core.DialogueManager import DialogueManager
 
@@ -148,11 +148,11 @@ def DM():
 
     functionCalling = FunctionCalling()
 
-    DM = DialogueManager(Context(), preprocessor, naturalUnderstanding, functionCalling, textGenerator)
+    DM = DialogueManager(preprocessor, naturalUnderstanding, functionCalling, textGenerator)
 
     while True:
         message = Message("user", input("User: "))
-        response = DM.process(message)
+        response = DM.process("0", message)
 
         print(response)
 

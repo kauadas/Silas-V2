@@ -14,7 +14,7 @@ from .core.TextGenerator import TextGenerator
 
 from .core.FunctionCalling import FunctionCalling
 
-from .core.Context import Context
+from .core.Session import Session
 
 from .core.DialogueManager import DialogueManager
 
@@ -50,8 +50,8 @@ class Agent:
 
         functionCalling = FunctionCalling()
 
-        self.DM = DialogueManager(Context(), preprocessor, naturalUnderstanding, functionCalling, textGenerator)
+        self.DM = DialogueManager(preprocessor, naturalUnderstanding, functionCalling, textGenerator)
 
-    def process(self, role_name: str, text: str):
+    def process(self,session_id, role_name: str, text: str):
         message = Message(role_name, text)
-        return self.DM.process(message)
+        return self.DM.process(session_id, message)
